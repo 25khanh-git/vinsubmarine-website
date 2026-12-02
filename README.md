@@ -4,14 +4,6 @@ Website of VinSubmarine, the student-led autonomous underwater vehicle (AUV) tea
 
 Plain HTML, CSS and JavaScript, no build step.
 
-## Run locally
-
-```bash
-python -m http.server 5510
-```
-
-Then open http://localhost:5510.
-
 ## Structure
 
 - `index.html`, `team.html`, `vehicles.html`, `competitions.html`, `support.html`, `contact.html`: the pages
