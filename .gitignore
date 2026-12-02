@@ -1,0 +1,9 @@
+# Raw source material: original member photos and internal team notes (not used by the site)
+VinSubMarine lab/
+*.docx
+
+# Editor / tool settings
+.claude/
+.vscode/
+Thumbs.db
+.DS_Store
