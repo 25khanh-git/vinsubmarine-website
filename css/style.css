@@ -26,13 +26,15 @@
   --edge: rgba(74, 158, 234, .18);    /* thin outline around frosted surfaces */
   --white: #ffffff;
 
-  /* Reef accents: shapes and the occasional block, never body text */
+  /* Technical accents: a blue-to-cyan instrument palette for shapes and icons.
+     (Old names kept so existing classes still work.) */
   --sea: #4a9eea;
-  --sun: #e4b24f;
-  --coral: #ec7a57;
-  --kelp: #3f9f88;
-  --anemone: #e6a6c9;
-  --rock: #8c8468;
+  --cyan: #3cc4d4;
+  --sun: #3cc4d4;        /* was yellow, now cyan */
+  --coral: #d7263d;      /* was coral, now the brand red, used only as a small marker */
+  --kelp: #17479b;       /* was green, now deep blue */
+  --anemone: #a9d2f7;    /* was pink, now ice blue */
+  --rock: #7f95b5;       /* was olive, now steel */
 
   /* Roles */
   --text: #0b1f4d;
@@ -43,6 +45,7 @@
   /* Type */
   --font-display: 'Poppins', system-ui, sans-serif;
   --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Consolas, monospace;
 
   /* Shape */
   --r-xl: 48px;
@@ -168,6 +171,7 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .nav__toggle svg { width: 22px; height: 22px; }
 
 .btn--support { white-space: nowrap; }
+.btn--support[aria-current="page"] { background: var(--red-dark); box-shadow: 0 0 0 4px rgba(215, 38, 61, .2); }
 @media (max-width: 1120px) {
   .nav { flex-wrap: wrap; }
   .nav__toggle { display: inline-flex; }
@@ -379,6 +383,10 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; }
 .span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
 .row-2 { grid-row: span 2; }
+/* wide team photo: keep the whole group in frame, trim the ceiling */
+.team-photo { aspect-ratio: 21 / 9; min-height: 0; }
+.team-photo > img { object-position: 50% 82%; }
+@media (max-width: 700px) { .team-photo { aspect-ratio: 4 / 3; } .team-photo > img { object-position: 50% 75%; } }
 @media (max-width: 860px) {
   .mosaic > * { grid-column: span 12; }
   .row-2 { grid-row: auto; }
@@ -400,6 +408,17 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .glyph { display: block; width: 56px; height: 48px; margin-bottom: 18px; }
 .block--center .glyph { margin-inline: auto; }
 
+/* Line icons (Lucide, ISC licence: see ICONS-LICENSE.txt) in a small instrument-style tile */
+.ico {
+  display: inline-grid; place-items: center; width: 52px; height: 52px; margin-bottom: 18px;
+  border-radius: 14px; background: rgba(74, 158, 234, .12); color: var(--sky-strong);
+  box-shadow: inset 0 0 0 1px rgba(74, 158, 234, .25);
+}
+.ico svg { width: 28px; height: 28px; }
+.block--navy .ico { background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.block--sky .ico { background: rgba(6,26,71,.1); color: var(--navy-deep); box-shadow: inset 0 0 0 1px rgba(6,26,71,.2); }
+.block--center .ico { margin-inline: auto; }
+
 /* geometric "sticker" shapes */
 .shapes { display: flex; align-items: flex-end; gap: 14px; flex-wrap: wrap; }
 .shape { width: clamp(56px, 7vw, 96px); aspect-ratio: 1; }
@@ -411,36 +430,57 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .shape--arch { background: var(--kelp); border-radius: 999px 999px 0 0; }
 .shape--sq { background: var(--anemone); }
 
-/* ---------- Disciplines collage (overlapping colour shapes) ---------- */
+/* ---------- Disciplines: four technical panels on a shared bus line ---------- */
 .disciplines {
-  position: relative; list-style: none; margin: 0; padding: clamp(40px, 5vw, 64px) 0;
-  display: flex; justify-content: center;
+  --chamfer: 26px;
+  position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap);
+  padding-top: 34px; /* room for the bus line and its junctions */
 }
-.disciplines .d {
-  position: relative; flex: 0 0 27%; aspect-ratio: 1;
-  display: flex; padding: clamp(18px, 2.4vw, 32px);
-  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em;
-  font-size: clamp(1rem, 2vw, 1.55rem); line-height: 1.15; color: var(--navy-deep);
+/* the bus: one trace that every panel taps into */
+.disciplines::before {
+  content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 2px;
+  background: repeating-linear-gradient(90deg, var(--sky) 0 10px, transparent 10px 16px);
 }
-.disciplines .d + .d { margin-left: -6%; }
-.disciplines .d1 { background: var(--sea); align-items: flex-start; }
-.disciplines .d2 { background: var(--sun); border-radius: 50%; align-items: center; justify-content: center; text-align: center; z-index: 1; }
-.disciplines .d3 { background: var(--coral); border-radius: 0 0 50% 50%; align-items: flex-start; }
-.disciplines .d4 { background: var(--kelp); border-radius: 0 50% 0 0; align-items: center; justify-content: center; text-align: center; z-index: 1; }
-.disciplines .bit { position: absolute; z-index: 2; pointer-events: none; }
-.bit--dot { width: 56px; height: 56px; border-radius: 50%; background: var(--rock); left: 30%; top: 2%; }
-.bit--x { width: 56px; height: 56px; right: 30%; top: 2%; }
-.bit--x::before, .bit--x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 100%; height: 18px; border-radius: 9px; background: var(--anemone); translate: -50% -50%; rotate: 45deg; }
-.bit--x::after { rotate: -45deg; }
-.bit--diamond { width: 44px; height: 44px; background: var(--sea); rotate: 45deg; left: 55%; bottom: 3%; }
-.bit--arch { width: 56px; height: 56px; background: var(--coral); border-radius: 999px 999px 0 0; left: 9%; bottom: 0; }
+.disciplines .d { position: relative; }
+.d__panel {
+  height: 100%; min-height: 300px; padding: 26px 24px 24px;
+  display: flex; flex-direction: column; gap: 10px;
+  color: #fff; background-color: var(--navy);
+  /* faint engineering grid */
+  background-image:
+    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
+  border-radius: 6px 0 6px 6px;
+}
+/* drop line from the bus down into each panel, with a junction dot */
+.disciplines .d::before {
+  content: ""; position: absolute; left: 50%; top: -25px; width: 2px; height: 25px; background: var(--sky);
+}
+.disciplines .d::after {
+  content: ""; position: absolute; left: calc(50% - 7px); top: -32px; width: 14px; height: 14px;
+  border-radius: 50%; background: var(--bg); border: 3px solid var(--sky); box-sizing: border-box;
+}
+.d2 .d__panel { background-color: #17479b; }
+.d3 .d__panel { background-color: var(--sky); color: var(--navy-deep); }
+.d4 .d__panel { background-color: var(--cyan); color: var(--navy-deep); }
+.d3 .d__panel, .d4 .d__panel {
+  background-image:
+    linear-gradient(rgba(6,26,71,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6,26,71,.08) 1px, transparent 1px);
+}
+.d__no { font-family: var(--font-mono); font-size: .85rem; letter-spacing: .08em; opacity: .8; }
+.d__icon { display: block; width: 56px; height: 56px; margin: 18px 0 auto; }
+.d__icon svg { width: 100%; height: 100%; stroke-width: 1.5; }
+.d__name { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 1.8vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.15; }
+.d__meta { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .02em; opacity: .85; padding-top: 10px; border-top: 1px solid currentColor; }
 @media (max-width: 900px) {
-  .disciplines { max-width: 560px; margin-inline: auto; }
-  .disciplines { flex-wrap: wrap; gap: 10px; padding-block: 48px; }
-  .disciplines .d { flex: 0 0 calc(50% - 5px); }
-  .disciplines .d + .d { margin-left: 0; }
-  .bit--x, .bit--diamond { display: none; }
+  .disciplines { grid-template-columns: 1fr 1fr; padding-top: 0; }
+  .disciplines::before, .disciplines .d::before, .disciplines .d::after { display: none; }
+  .d__panel { min-height: 240px; }
 }
+@media (max-width: 480px) { .disciplines { grid-template-columns: 1fr; } }
 
 /* ---------- Split (image + text) ---------- */
 .split {
@@ -508,9 +548,11 @@ p { margin: 0 0 1em; max-width: 64ch; }
 /* ---------- Cards ---------- */
 .grid { display: grid; gap: var(--gap); }
 .grid--3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-.grid--4 { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+/* people grids: fixed-width cards, centred so short rows stay balanced */
+.grid--4 { display: flex; flex-wrap: wrap; justify-content: center; }
+.grid--4 > * { flex: 0 1 230px; }
 @media (max-width: 560px) {
-  .grid--4 { grid-template-columns: 1fr 1fr; }
+  .grid--4 > * { flex-basis: calc(50% - var(--gap) / 2); }
   .member .card__body { padding: 14px 12px 20px; }
   .member .card__body h3 { font-size: 1.05rem; }
   .member .card__body p { font-size: .85rem; }
@@ -573,6 +615,14 @@ a.card:hover { transform: translateY(-3px); background: var(--sand-deep); }
 }
 .logo-slot--img { background: #fff; box-shadow: inset 0 0 0 1px var(--edge), 0 12px 30px -18px rgba(11,42,107,.25); }
 .logo-slot--img img { width: auto; max-width: 100%; height: 120px; object-fit: contain; }
+
+/* ---------- Donation QR ---------- */
+.qr {
+  margin: 4px 0 20px; width: min(100%, 220px); padding: 14px; /* white quiet zone so phones can scan it */
+  background: #fff; border-radius: var(--r-md); overflow: hidden;
+  box-shadow: 0 14px 30px -18px rgba(0,0,0,.45);
+}
+.qr img { width: 100%; height: auto; }
 
 /* ---------- Contact list ---------- */
 .contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }

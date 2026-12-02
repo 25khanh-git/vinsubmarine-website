@@ -5,6 +5,7 @@ const NAV = [
   { href: 'index.html', label: 'Home' },
   { href: 'team.html', label: 'Our Team' },
   { href: 'vehicles.html', label: 'Vehicles' },
+  { href: 'blog.html', label: 'Blog' },
   { href: 'competitions.html', label: 'Competitions' },
   { href: 'contact.html', label: 'Sponsors & Contact' },
 ];
@@ -15,7 +16,12 @@ const CONTACT = {
   phoneLink: '+84819113388',
 };
 
-const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+/* Which page are we on? Works for /vehicles.html, /vehicles, /vehicles/ and / (home),
+   so the active tab still lights up on hosts that hide the .html extension (e.g. Netlify). */
+const pageName = path => (path.replace(/\/+$/, '').split('/').pop() || 'index').replace(/\.html$/i, '').toLowerCase() || 'index';
+const PAGES = [...NAV.map(n => pageName(n.href)), 'support'];
+const here = PAGES.includes(pageName(location.pathname)) ? pageName(location.pathname) : 'index'; // e.g. /repo-name/ on GitHub Pages = home
+const isHere = href => pageName(href) === here;
 
 const wordmark = '<span class="wordmark"><span class="vin">Vin</span><span class="sub">Submarine</span></span>';
 
@@ -23,7 +29,7 @@ function renderHeader() {
   const el = document.querySelector('[data-header]');
   if (!el) return;
   const links = NAV.map(n =>
-    `<li><a href="${n.href}"${n.href === here ? ' aria-current="page"' : ''}>${n.label}</a></li>`
+    `<li><a href="${n.href}"${isHere(n.href) ? ' aria-current="page"' : ''}>${n.label}</a></li>`
   ).join('');
   el.className = 'site-header';
   el.innerHTML = `
@@ -35,7 +41,7 @@ function renderHeader() {
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <ul class="nav__links" id="nav-links">${links}</ul>
-      <a class="btn btn--red btn--support" href="support.html"${here === 'support.html' ? ' aria-current="page"' : ''}>Support us</a>
+      <a class="btn btn--red btn--support" href="support.html"${isHere('support.html') ? ' aria-current="page"' : ''}>Support us</a>
     </nav>`;
 
   const nav = el.querySelector('.nav');
@@ -87,15 +93,16 @@ function renderFooter() {
     </div>`;
 }
 
-/* A row of sea creatures built from simple geometric shapes, shown above every footer */
-const C = { sea: '#4a9eea', sun: '#e4b24f', coral: '#ec7a57', kelp: '#3f9f88', pink: '#e6a6c9', rock: '#8c8468', navy: '#0b2a6b', bg: '#f7fbff' };
+/* A row of sea creatures built from simple geometric shapes, shown above every footer.
+   Colours follow the technical blue palette; red appears only as a small accent. */
+const C = { sea: '#4a9eea', sun: '#3cc4d4', coral: '#d7263d', kelp: '#17479b', pink: '#a9d2f7', rock: '#7f95b5', navy: '#0b2a6b', bg: '#f7fbff' };
 const arch = (x, y, w, h, fill) => `<path d="M${x} ${y + h}V${y + w / 2}a${w / 2} ${w / 2} 0 0 1 ${w} 0V${y + h}Z" fill="${fill}"/>`;
 const REEF = `
 <svg class="reef" viewBox="0 0 1200 270" role="img" aria-label="Illustration of a coral reef with a turtle, a jellyfish and a fish, drawn from simple shapes">
   <!-- coral -->
   ${arch(30, 100, 50, 130, C.kelp)}${arch(130, 70, 50, 160, C.kelp)}
   <rect x="80" y="150" width="50" height="80" fill="${C.sun}"/>
-  <rect x="30" y="230" width="150" height="40" fill="${C.coral}"/>
+  <rect x="30" y="230" width="150" height="40" fill="${C.sea}"/>
   <circle cx="55" cy="78" r="20" fill="${C.pink}"/>
   <!-- turtle -->
   <path d="M250 232a100 100 0 0 1 200 0Z" fill="${C.navy}"/>
@@ -120,9 +127,9 @@ const REEF = `
   <rect x="930" y="50" width="38" height="220" rx="19" fill="${C.kelp}"/>
   <rect x="978" y="130" width="38" height="140" rx="19" fill="${C.sun}"/>
   <!-- star -->
-  <path d="M1110 80l76 76-76 76-76-76Z" fill="${C.coral}"/>
+  <path d="M1110 80l76 76-76 76-76-76Z" fill="${C.sea}"/>
   <circle cx="1110" cy="156" r="24" fill="${C.bg}"/>
-  <rect x="1060" y="232" width="100" height="38" fill="${C.sea}"/>
+  <rect x="1060" y="232" width="100" height="38" fill="${C.kelp}"/>
 </svg>`;
 
 /* Tiny two-shape icons: <span class="glyph" data-glyph="1"></span> */

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog · VinSubmarine</title>
+  <meta name="description" content="News, build logs and competition stories from VinSubmarine.">
+  <link rel="icon" href="assets/logo-full.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header data-header></header>
+
+  <main id="main">
+    <section class="page-hero wrap">
+      <h1>Team blog</h1>
+      <p class="lede">Build logs, pool tests and competition stories, written by the team.</p>
+    </section>
+
+    <!-- Copy an <a class="card"> block for each new post, newest first. -->
+    <section class="wrap" aria-labelledby="posts">
+      <h2 id="posts" class="sr-only">All posts</h2>
+      <div class="grid grid--3">
+        <a class="card" href="#">
+          <div class="ph"><span>Post cover image</span></div>
+          <div class="card__body"><span class="card__meta">[Date] · Engineering</span><h3>[Post title]</h3><p>[One-line summary of the post.]</p></div>
+        </a>
+        <a class="card" href="#">
+          <div class="ph"><span>Post cover image</span></div>
+          <div class="card__body"><span class="card__meta">[Date] · Pool test</span><h3>[Post title]</h3><p>[One-line summary of the post.]</p></div>
+        </a>
+        <a class="card" href="#">
+          <div class="ph"><span>Post cover image</span></div>
+          <div class="card__body"><span class="card__meta">[Date] · Competition</span><h3>[Post title]</h3><p>[One-line summary of the post.]</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section wrap">
+      <div class="cta-band">
+        <div><h2>Follow our journey to SAUVC 2027</h2><p>New posts as we build, test and compete.</p></div>
+        <a class="btn btn--navy" href="competitions.html">See competitions</a>
+      </div>
+    </section>
+  </main>
+
+  <footer data-footer></footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
