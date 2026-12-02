@@ -430,56 +430,27 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .shape--arch { background: var(--kelp); border-radius: 999px 999px 0 0; }
 .shape--sq { background: var(--anemone); }
 
-/* ---------- Disciplines: four technical panels on a shared bus line ---------- */
-.disciplines {
-  --chamfer: 26px;
-  position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap);
-  padding-top: 34px; /* room for the bus line and its junctions */
+/* ---------- Disciplines: four cards, each with a flat sea creature built from simple shapes ---------- */
+.disciplines { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
+.disciplines .d {
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 22px;
+  background: var(--sand); border-radius: var(--r-lg); box-shadow: inset 0 0 0 1px var(--edge); color: var(--navy);
 }
-/* the bus: one trace that every panel taps into */
-.disciplines::before {
-  content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 9px; height: 2px;
-  background: repeating-linear-gradient(90deg, var(--sky) 0 10px, transparent 10px 16px);
+.d__art {
+  height: 180px; margin-bottom: 14px; padding: 22px 18px 0; overflow: hidden;
+  border-radius: calc(var(--r-lg) - 10px); background: var(--tint, var(--wash-2));
+  display: flex; align-items: flex-end; justify-content: center;
 }
-.disciplines .d { position: relative; }
-.d__panel {
-  height: 100%; min-height: 300px; padding: 26px 24px 24px;
-  display: flex; flex-direction: column; gap: 10px;
-  color: #fff; background-color: var(--navy);
-  /* faint engineering grid */
-  background-image:
-    linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
-  background-size: 22px 22px;
-  clip-path: polygon(0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer), 100% 100%, 0 100%);
-  border-radius: 6px 0 6px 6px;
-}
-/* drop line from the bus down into each panel, with a junction dot */
-.disciplines .d::before {
-  content: ""; position: absolute; left: 50%; top: -25px; width: 2px; height: 25px; background: var(--sky);
-}
-.disciplines .d::after {
-  content: ""; position: absolute; left: calc(50% - 7px); top: -32px; width: 14px; height: 14px;
-  border-radius: 50%; background: var(--bg); border: 3px solid var(--sky); box-sizing: border-box;
-}
-.d2 .d__panel { background-color: #17479b; }
-.d3 .d__panel { background-color: var(--sky); color: var(--navy-deep); }
-.d4 .d__panel { background-color: var(--cyan); color: var(--navy-deep); }
-.d3 .d__panel, .d4 .d__panel {
-  background-image:
-    linear-gradient(rgba(6,26,71,.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6,26,71,.08) 1px, transparent 1px);
-}
-.d__no { font-family: var(--font-mono); font-size: .85rem; letter-spacing: .08em; opacity: .8; }
-.d__icon { display: block; width: 56px; height: 56px; margin: 18px 0 auto; }
-.d__icon svg { width: 100%; height: 100%; stroke-width: 1.5; }
-.d__name { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.2rem, 1.8vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.15; }
-.d__meta { font-family: var(--font-mono); font-size: .8rem; letter-spacing: .02em; opacity: .85; padding-top: 10px; border-top: 1px solid currentColor; }
-@media (max-width: 900px) {
-  .disciplines { grid-template-columns: 1fr 1fr; padding-top: 0; }
-  .disciplines::before, .disciplines .d::before, .disciplines .d::after { display: none; }
-  .d__panel { min-height: 240px; }
-}
+.d__art svg { width: 100%; height: 100%; display: block; transition: transform .5s var(--ease); }
+.disciplines .d:hover .d__art svg { transform: translateY(-6px); }
+.d1 { --tint: #d6e9fc; }
+.d2 { --tint: #e3effc; }
+.d3 { --tint: #def4f7; }
+.d4 { --tint: #e6eefa; }
+.d__name { padding-inline: 14px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.15rem, 1.6vw, 1.4rem); letter-spacing: -0.02em; line-height: 1.15; color: var(--navy-deep); }
+.d__meta { padding-inline: 14px; margin: 0; font-size: .95rem; line-height: 1.5; color: var(--text-muted); }
+@media (prefers-reduced-motion: reduce) { .disciplines .d:hover .d__art svg { transform: none; } }
+@media (max-width: 900px) { .disciplines { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .disciplines { grid-template-columns: 1fr; } }
 
 /* ---------- Split (image + text) ---------- */
@@ -682,4 +653,33 @@ a.card:hover { transform: translateY(-3px); background: var(--sand-deep); }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .load-in, .reveal { opacity: 1; transform: none; }
   .strip { overflow-x: auto; }
+}
+
+/* Vehicle teaser spec card (home page) */
+.vstat__eyebrow {
+  font-family: var(--font-mono); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--sky-strong); margin: 0 0 10px;
+}
+.vstat__lead {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15;
+  font-size: clamp(1.35rem, 2vw, 1.7rem); color: var(--navy-deep); margin: 0 0 22px;
+}
+.vstat {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 100%; max-width: 320px; margin: 0 auto 20px;
+  background: var(--line); border-radius: var(--r-md); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line);
+}
+.vstat > div { background: rgba(255,255,255,.9); padding: 14px 10px; }
+.vstat dt {
+  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text-muted); margin-bottom: 4px;
+}
+.vstat dd {
+  margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em;
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.1; color: var(--sky-strong); white-space: nowrap;
+}
+.vstat dd small { font-size: .55em; font-weight: 600; margin-left: 2px; color: var(--navy); opacity: .7; }
+.vstat > div:nth-child(3) dd { font-size: clamp(1rem, 1.4vw, 1.2rem); padding-top: .2em; }
+.vstat__stack {
+  display: inline-block; margin: 0; padding: 6px 14px; border-radius: var(--r-pill);
+  background: var(--navy); color: #fff; font-family: var(--font-display); font-weight: 500; font-size: .85rem;
 }
