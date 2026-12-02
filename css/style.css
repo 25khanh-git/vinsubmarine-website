@@ -380,6 +380,7 @@ p { margin: 0 0 1em; max-width: 64ch; }
   font-family: var(--font-display); font-weight: 600; letter-spacing: -0.03em;
   font-size: clamp(1.6rem, 3vw, 2.6rem); line-height: 1.1; margin: 0 0 .6em; max-width: 20ch;
 }
+@media (min-width: 861px) { .mosaic > .span-center { grid-column: 4 / span 6; } }
 .span-3 { grid-column: span 3; } .span-4 { grid-column: span 4; } .span-5 { grid-column: span 5; } .span-6 { grid-column: span 6; }
 .span-7 { grid-column: span 7; } .span-8 { grid-column: span 8; } .span-12 { grid-column: span 12; }
 .row-2 { grid-row: span 2; }
@@ -655,31 +656,29 @@ a.card:hover { transform: translateY(-3px); background: var(--sand-deep); }
   .strip { overflow-x: auto; }
 }
 
-/* Vehicle teaser spec card (home page) */
+/* Vehicle teaser spec card (home page): a plain spec list, label left, value right */
 .vstat__eyebrow {
-  font-family: var(--font-mono); font-size: .75rem; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--sky-strong); margin: 0 0 10px;
+  width: 100%; margin: 0 0 6px; text-align: left;
+  font-family: 'Inter', var(--font-body); font-weight: 500; font-size: 1rem; color: var(--text);
 }
-.vstat__lead {
-  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em; line-height: 1.15;
-  font-size: clamp(1.35rem, 2vw, 1.7rem); color: var(--navy-deep); margin: 0 0 22px;
+.vstat { width: 100%; margin: 0; font-family: 'Inter', var(--font-body); font-size: .95rem; }
+.vstat > div {
+  display: flex; justify-content: space-between; gap: 16px; padding: 11px 0;
+  border-bottom: 1px solid var(--line);
 }
-.vstat {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 100%; max-width: 320px; margin: 0 auto 20px;
-  background: var(--line); border-radius: var(--r-md); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line);
+.vstat dt { color: var(--text-muted); }
+.vstat dd { margin: 0; color: var(--text-muted); text-align: right; }
+
+/* Blog: placeholder shown until the first post is published */
+.blog-soon { min-height: 240px; border-radius: var(--r-lg); }
+.blog-soon p { margin: 0; color: var(--text-muted); }
+.blog-soon .blog-soon__title {
+  margin-bottom: 8px; font-family: var(--font-display); font-weight: 600; letter-spacing: -0.02em;
+  font-size: clamp(1.6rem, 3vw, 2.2rem); color: var(--navy-deep);
 }
-.vstat > div { background: rgba(255,255,255,.9); padding: 14px 10px; }
-.vstat dt {
-  font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase;
-  color: var(--text-muted); margin-bottom: 4px;
-}
-.vstat dd {
-  margin: 0; font-family: var(--font-display); font-weight: 700; letter-spacing: -0.03em;
-  font-size: clamp(1.3rem, 1.9vw, 1.6rem); line-height: 1.1; color: var(--sky-strong); white-space: nowrap;
-}
-.vstat dd small { font-size: .55em; font-weight: 600; margin-left: 2px; color: var(--navy); opacity: .7; }
-.vstat > div:nth-child(3) dd { font-size: clamp(1rem, 1.4vw, 1.2rem); padding-top: .2em; }
-.vstat__stack {
-  display: inline-block; margin: 0; padding: 6px 14px; border-radius: var(--r-pill);
-  background: var(--navy); color: #fff; font-family: var(--font-display); font-weight: 500; font-size: .85rem;
-}
+
+/* Support page: QR code, bank details and button centred inside the donate card */
+.donate-pay { text-align: center; }
+.donate-pay .qr { margin-inline: auto; }
+.vspec { border-radius: var(--r-lg); }
+.vspec .vstat > div:last-child { border-bottom: 0; }
