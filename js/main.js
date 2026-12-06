@@ -2,12 +2,12 @@
    Edit the menu and footer here once; every page picks it up. */
 
 const NAV = [
-  { href: 'index.html', label: 'Home' },
-  { href: 'team.html', label: 'Our Team' },
-  { href: 'vehicles.html', label: 'Vehicles' },
-  { href: 'blog.html', label: 'Blog' },
-  { href: 'competitions.html', label: 'Competitions' },
-  { href: 'contact.html', label: 'Sponsors & Contact' },
+  { href: './', label: 'Home' },
+  { href: 'team', label: 'Our Team' },
+  { href: 'vehicles', label: 'Vehicles' },
+  { href: 'blog', label: 'Blog' },
+  { href: 'competitions', label: 'Competitions' },
+  { href: 'contact', label: 'Sponsors & Contact' },
 ];
 
 const CONTACT = {
@@ -18,7 +18,7 @@ const CONTACT = {
 
 /* Which page are we on? Works for /vehicles.html, /vehicles, /vehicles/ and / (home),
    so the active tab still lights up on hosts that hide the .html extension (e.g. Netlify). */
-const pageName = path => (path.replace(/\/+$/, '').split('/').pop() || 'index').replace(/\.html$/i, '').toLowerCase() || 'index';
+const pageName = path => (path.replace(/\/+$/, '').split('/').pop().replace(/^\.$/, '') || 'index').replace(/\.html$/i, '').toLowerCase() || 'index';
 const PAGES = [...NAV.map(n => pageName(n.href)), 'support'];
 const here = PAGES.includes(pageName(location.pathname)) ? pageName(location.pathname) : 'index'; // e.g. /repo-name/ on GitHub Pages = home
 const isHere = href => pageName(href) === here;
@@ -34,14 +34,14 @@ function renderHeader() {
   el.className = 'site-header';
   el.innerHTML = `
     <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html" aria-label="VinSubmarine home">
+      <a class="brand" href="./" aria-label="VinSubmarine home">
         <span class="mascot" aria-hidden="true"></span>${wordmark}
       </a>
       <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
       <ul class="nav__links" id="nav-links">${links}</ul>
-      <a class="btn btn--red btn--support" href="support.html"${isHere('support.html') ? ' aria-current="page"' : ''}>Support us</a>
+      <a class="btn btn--red btn--support" href="support"${isHere('support') ? ' aria-current="page"' : ''}>Support us</a>
     </nav>`;
 
   const nav = el.querySelector('.nav');
@@ -71,12 +71,12 @@ function renderFooter() {
           ${wordmark}
           <p class="footer__tagline">Building robots that explore <span>under water.</span></p>
           <p>Autonomous underwater vehicles, built by students at VinUniversity, Hanoi.</p>
-          <a class="btn btn--red" href="support.html">Support us</a>
+          <a class="btn btn--red" href="support">Support us</a>
         </div>
         <div>
           <h4>Explore</h4>
           <ul>${NAV.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('')}
-            <li><a href="support.html">Support us</a></li></ul>
+            <li><a href="support">Support us</a></li></ul>
         </div>
         <div>
           <h4>Contact</h4>
