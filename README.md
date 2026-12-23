@@ -9,4 +9,4 @@ Plain HTML, CSS and JavaScript, no build step.
 - `index.html`, `team.html`, `vehicles.html`, `blog.html`, `competitions.html`, `support.html`, `contact.html`: the pages
 - `css/style.css`: all styles (colours and sizes are CSS variables at the top)
 - `js/main.js`: shared header, footer, menu, carousel, photo strip and contact details
-- `assets/`: logo, mascot, favicon and photos (WebP)
+- `assets/`: logo emblem, favicon, photos (WebP) and vehicle video (`assets/video/`)

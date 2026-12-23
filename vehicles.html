@@ -12,8 +12,8 @@
   <meta property="og:site_name" content="VinSubmarine">
   <meta property="og:title" content="Vehicles · VinSubmarine">
   <meta property="og:description" content="The autonomous underwater vehicles designed and built by VinSubmarine.">
-  <meta property="og:url" content="https://vinsubmarine.netlify.app/vehicles">
-  <meta property="og:image" content="https://vinsubmarine.netlify.app/assets/og-image.png">
+  <meta property="og:url" content="https://vinsubmarine.org/vehicles">
+  <meta property="og:image" content="https://vinsubmarine.org/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The VinSubmarine team with their AUV at the VinUniversity pool">
@@ -33,14 +33,47 @@
       <p class="lede">Every vehicle is designed, built and programmed by students, then tested again and again in the water.</p>
     </section>
 
-    <!-- CURRENT VEHICLE -->
+    <!-- SECOND VEHICLE (newest, shown first) -->
+    <section class="wrap" id="vinsubmarine-2" aria-labelledby="v2">
+      <div class="mosaic">
+        <figure class="ph ph--img span-7" style="min-height:420px"><img src="assets/images/vinsubmarine-2.webp" alt="Our second AUV on the pool deck, with its thrusters, camera dome and black frame" width="1600" height="900"></figure>
+        <div class="block block--navy span-5">
+          <span class="chip chip--red">Second vehicle · SAUVC 2027</span>
+          <h2 id="v2" class="sr-only">Second vehicle specifications</h2>
+          <table class="specs" style="margin-top:16px">
+            <tr><th scope="row">Dimensions</th><td>610 × 600 × 370 mm (L × W × H)</td></tr>
+            <tr><th scope="row">Weight</th><td>13.1 kg</td></tr>
+            <tr><th scope="row">Thrusters</th><td>8</td></tr>
+            <tr><th scope="row">Main computer</th><td>Orange Pi 5</td></tr>
+            <tr><th scope="row">Flight controller</th><td>Pixhawk</td></tr>
+            <tr><th scope="row">Sensors</th><td>MS5837 depth sensor, IMX291 camera (130° wide-angle), custom leak sensor</td></tr>
+            <tr><th scope="row">Battery</th><td>5S4P LiPo, 5300 mAh</td></tr>
+          </table>
+          <p style="margin:24px 0 0"><a class="btn btn--white" href="#v2-video">Watch it in action</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="section wrap" id="v2-video" aria-labelledby="v2-video-h">
+      <div class="section-head">
+        <h2 id="v2-video-h">Our second vehicle in action</h2>
+        <p>A test run at the VinUniversity pool.</p>
+      </div>
+      <video class="video" controls playsinline preload="metadata" poster="assets/images/vinsubmarine-2.webp">
+        <source src="assets/video/vinsubmarine-2.mp4" type="video/mp4">
+        Your browser cannot play this video. <a href="assets/video/vinsubmarine-2.mp4">Download it</a> instead.
+      </video>
+    </section>
+
+    <!-- FIRST VEHICLE -->
     <section class="wrap" aria-labelledby="v1">
       <div class="mosaic">
         <figure class="ph ph--img span-7" style="min-height:420px"><img src="assets/images/auv-pool.webp" alt="The VinSubmarine AUV floating in the pool" width="1020" height="1020"></figure>
         <div class="block block--navy span-5">
-          <span class="chip chip--red">Current vehicle · 2026</span>
+          <span class="chip chip--red">First vehicle · 2026</span>
           <h2 id="v1" class="big" style="margin-top:16px">VinSubmarine</h2>
-          <p>Our first autonomous underwater vehicle, built to compete at SAUVC 2027 in Singapore and to grow into a platform for investigating coral reefs. An Orange Pi 5 runs perception and decision-making on board, while a Pixhawk flight controller handles stabilisation and thruster control.</p>
+          <p>Our first autonomous underwater vehicle, where we learned to design, waterproof and program an AUV. Everything it taught us went into our second vehicle. An Orange Pi 5 runs perception and decision-making on board, while a Pixhawk flight controller handles stabilisation and thruster control.</p>
           <table class="specs">
             <tr><th scope="row">Dimensions</th><td>60 × 50 × 40 cm</td></tr>
             <tr><th scope="row">Weight</th><td>4.4 kg</td></tr>

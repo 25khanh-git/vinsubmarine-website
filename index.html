@@ -12,8 +12,8 @@
   <meta property="og:site_name" content="VinSubmarine">
   <meta property="og:title" content="VinSubmarine · Autonomous Underwater Vehicle team at VinUniversity">
   <meta property="og:description" content="VinSubmarine is a student-led team at VinUniversity building autonomous underwater vehicles to investigate coral reefs and support the blue economy.">
-  <meta property="og:url" content="https://vinsubmarine.netlify.app/">
-  <meta property="og:image" content="https://vinsubmarine.netlify.app/assets/og-image.png">
+  <meta property="og:url" content="https://vinsubmarine.org/">
+  <meta property="og:image" content="https://vinsubmarine.org/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The VinSubmarine team with their AUV at the VinUniversity pool">
@@ -41,9 +41,9 @@
       <div class="hero__stage load-in">
         <div class="hero__glow" aria-hidden="true"></div>
         <div class="bubbles" aria-hidden="true"></div>
-        <!-- The team's logo turtle, exactly as in the logo, floating gently in the middle -->
-        <div class="turtle">
-          <img src="assets/turtle.webp" alt="VinSubmarine turtle mascot" width="588" height="409">
+        <!-- The team's logo emblem, floating gently in the middle -->
+        <div class="hero-logo">
+          <img src="assets/emblem.webp" alt="VinSubmarine logo: a whale above a coral reef" width="480" height="579">
         </div>
         <div class="hero__caption">
           <a class="btn btn--white" href="team#about">
@@ -90,7 +90,7 @@
     <!-- DISCIPLINES collage -->
     <section class="wrap" aria-labelledby="disc">
       <div class="section-head">
-        <h2 id="disc">Four disciplines, one robot</h2>
+        <h2 id="disc">Four disciplines, one team</h2>
       </div>
       <div class="disciplines" role="list">
         <div class="d d1" role="listitem">
@@ -116,13 +116,35 @@
       </div>
     </section>
 
-    <!-- VEHICLES teaser: arch card + wide photo -->
+    <!-- VEHICLES teaser: spec card + wide photo, newest vehicle first -->
     <section class="section wrap" aria-labelledby="veh">
       <div class="section-head">
-        <h2 id="veh">Meet VinSubmarine</h2>
-        <p>Our first AUV is built to navigate, see and make decisions on its own, with no tether and no pilot.</p>
+        <h2 id="veh">Meet our vehicles</h2>
+        <p>Our AUVs are built to navigate, see and make decisions on their own.</p>
       </div>
+      <!-- Second vehicle (newest) -->
       <div class="mosaic" style="align-items:start">
+        <div class="span-4 stack tab-full">
+          <div class="block block--sand vspec">
+            <p class="vstat__eyebrow">Specifications</p>
+            <dl class="vstat">
+              <div><dt>Dimensions</dt><dd>61 × 60 × 37 cm</dd></div>
+              <div><dt>Weight</dt><dd>13.1 kg</dd></div>
+              <div><dt>Thrusters</dt><dd>8</dd></div>
+              <div><dt>Computer</dt><dd>Orange Pi 5</dd></div>
+              <div><dt>Camera</dt><dd>IMX291, 130°</dd></div>
+              <div><dt>Battery</dt><dd>5S4P LiPo, 5300 mAh</dd></div>
+            </dl>
+          </div>
+          <a class="btn btn--navy btn--block" href="vehicles#v2-video">Watch it in action</a>
+        </div>
+        <figure class="ph ph--img span-8" style="min-height:500px">
+          <img src="assets/images/vinsubmarine-2.webp" alt="Our second AUV on the pool deck at VinUniversity" width="1600" height="900" loading="lazy">
+          <figcaption>Poolside at VinUniversity</figcaption>
+        </figure>
+      </div>
+      <!-- First vehicle -->
+      <div class="mosaic" style="align-items:start; margin-top:clamp(20px, 3vw, 32px)">
         <div class="span-4 stack tab-full">
           <div class="block block--sand vspec">
             <p class="vstat__eyebrow">Specifications</p>
@@ -173,11 +195,11 @@
       <div class="carousel" data-carousel aria-label="Competitions and milestones">
         <div class="carousel__track">
           <article class="slide">
-            <figure class="ph ph--img"><img src="assets/images/auv-poolside.webp" alt="The AUV on the pool deck, ready for a test run" width="900" height="1600" loading="lazy"></figure>
+            <figure class="ph ph--img"><img src="assets/images/vinsubmarine-2.webp" alt="Our second AUV on the pool deck, ready for a test run" width="1600" height="900" loading="lazy"></figure>
             <div class="slide__body">
               <p class="slide__meta">2027 · SAUVC, Singapore</p>
               <h3>Our first international competition</h3>
-              <p>In 2027 VinSubmarine will compete for the first time at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC).</p>
+              <p>In 2027 VinSubmarine will compete for the first time at the Singapore Autonomous Underwater Vehicle Challenge (SAUVC), with our second vehicle.</p>
               <a class="text-link" style="color:#fff" href="competitions">Read more</a>
             </div>
           </article>

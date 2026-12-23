@@ -125,13 +125,11 @@ p { margin: 0 0 1em; max-width: 64ch; }
 .wordmark .vin { color: var(--navy); }
 .wordmark .sub { color: var(--sky); }
 
-/* Turtle mascot cropped out of the full logo file */
+/* Whale emblem from the team logo */
 .mascot {
   display: inline-block;
-  aspect-ratio: 580 / 400;
-  background: url('../assets/logo-full.webp') no-repeat;
-  background-size: 344.8% auto;
-  background-position: 16.9% 47%;
+  aspect-ratio: 404 / 487;
+  background: url('../assets/emblem.webp') no-repeat center / contain;
 }
 
 /* ---------- Header: logo left, links in a sand tray, CTA right ---------- */
@@ -150,7 +148,7 @@ p { margin: 0 0 1em; max-width: 64ch; }
   background: #fff; /* the mascot image has a white background */
   border-radius: var(--r-pill); padding: 6px 18px 6px 10px; margin-right: auto;
 }
-.brand .mascot { width: 46px; }
+.brand .mascot { width: 34px; }
 .nav__links {
   display: flex; gap: 2px; margin: 0; padding: 5px; list-style: none;
   background: var(--sand); border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--edge);
@@ -303,13 +301,19 @@ p { margin: 0 0 1em; max-width: 64ch; }
 }
 @keyframes rays { from { transform: skewX(-6deg); opacity: .6; } to { transform: skewX(6deg); opacity: 1; } }
 
-.turtle {
+.hero-logo {
   position: absolute; left: 50%; top: 46%; z-index: 2;
-  width: min(44%, 560px, 85vh);
+  width: min(30%, 380px, 55vh);
   translate: -50% -50%;
   pointer-events: none;
 }
-.turtle img { width: 100%; height: auto; display: block; animation: float 6s ease-in-out infinite; }
+.hero-logo img { width: 100%; height: auto; display: block; animation: float 6s ease-in-out infinite; }
+/* Vehicle video (vehicles page) */
+.video {
+  display: block; width: 100%; aspect-ratio: 16 / 9;
+  border-radius: var(--r-lg); background: var(--navy-deep); object-fit: contain;
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(-1.5deg); }
   50%      { transform: translateY(-12px) rotate(1.5deg); }
@@ -337,7 +341,7 @@ p { margin: 0 0 1em; max-width: 64ch; }
 @media (max-width: 600px) {
   .hero__tag { display: none; }
   .hero__stage { aspect-ratio: auto; min-height: 0; height: 340px; }
-  .turtle { width: 78%; }
+  .hero-logo { width: 48%; }
 }
 
 .load-in { opacity: 0; transform: translateY(18px); animation: loadIn .8s var(--ease) forwards; }

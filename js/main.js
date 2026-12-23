@@ -14,6 +14,7 @@ const CONTACT = {
   email: 'vinsubmarine@gmail.com',
   phone: '(+84) 819 113 388',
   phoneLink: '+84819113388',
+  facebook: 'https://www.facebook.com/profile.php?id=61597446227848',
 };
 
 /* Which page are we on? Works for /vehicles.html, /vehicles, /vehicles/ and / (home),
@@ -83,6 +84,7 @@ function renderFooter() {
           <ul>
             <li><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>
             <li><a href="tel:${CONTACT.phoneLink}">Hotline: ${CONTACT.phone}</a></li>
+            <li><a href="${CONTACT.facebook}" target="_blank" rel="noopener">Facebook</a></li>
           </ul>
         </div>
       </div>
